@@ -952,6 +952,68 @@
       ]
     },
     {
+      "appid": 740130,
+      "slug": "tales-of-arise",
+      "title": "Tales of ARISE",
+      "display_title": "Tales of Arise",
+      "source": {
+        "name": "Tales of Arise Any Aspect Ratio",
+        "repo": "TLin-Y/SteamAnyAspectRatioMods",
+        "version": "v1.1.0",
+        "source_url": "https://github.com/TLin-Y/SteamAnyAspectRatioMods/tree/d7c2660180e429a37244fdd3d866e2daf8bc2bb1/Tales%20of%20Arise",
+        "download_url": "https://raw.githubusercontent.com/TLin-Y/SteamAnyAspectRatioMods/d7c2660180e429a37244fdd3d866e2daf8bc2bb1/Tales%20of%20Arise/Tales-of-Arise-v1.1.0.zip",
+        "asset_name": "Tales-of-Arise-v1.1.0.zip",
+        "sha256": "12e7d01dcccdff05956ef936de3c8b23f46fb41f91a0398e3fadb910d4e121ab"
+      },
+      "auto_profile_id": "16-10",
+      "install": {
+        "strategy": "extract_archive",
+        "destination_dir": "Arise/Binaries/Win64"
+      },
+      "managed_files": [
+        "Arise/Binaries/Win64/winmm.dll",
+        "Arise/Binaries/Win64/ToA_ARFix_TLin.asi",
+        "Arise/Binaries/Win64/ToA_ARFix.ini",
+        "Arise/Binaries/Win64/LICENSE-Ultimate-ASI-Loader.txt"
+      ],
+      "config": {
+        "type": "ini",
+        "path": "Arise/Binaries/Win64/ToA_ARFix.ini"
+      },
+      "launch_options": {
+        "required": "WINEDLLOVERRIDES=\"winmm=n,b\" %command%",
+        "token": "winmm=n,b"
+      },
+      "supports": {
+        "gameplay_aspect_fix": true,
+        "hud_fix": false,
+        "movie_fix": false,
+        "custom_resolution": false
+      },
+      "install_notes": [
+        "The plugin downloads TLin-Y's aspect-ratio fix and installs it next to the Steam game executable.",
+        "Select a 16:10 resolution in Steam or the game, such as 1280x800 or 1920x1200.",
+        "The plugin will try to add the required winmm Wine override to your Steam launch options."
+      ],
+      "known_issues": [
+        "HUD and cutscene behavior still need on-device verification."
+      ],
+      "profiles": [
+        {
+          "id": "16-10",
+          "label": "16:10 Aspect Ratio",
+          "description": "Sets the gameplay aspect ratio to 16:10 at your selected game resolution.",
+          "resolution": "In-game",
+          "config_updates": {
+            "AspectRatio": {
+              "TargetWidth": 16.0,
+              "TargetHeight": 10.0
+            }
+          }
+        }
+      ]
+    },
+    {
       "appid": 1235140,
       "slug": "yakuza-like-a-dragon",
       "title": "Yakuza: Like a Dragon",

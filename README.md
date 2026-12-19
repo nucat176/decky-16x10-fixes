@@ -30,6 +30,7 @@ Right now it supports:
 - `Octopath Traveler II`
 - `Persona 3 Reload`
 - `Soul Hackers 2`
+- `Tales of Arise`
 - `Yakuza: Like a Dragon`
 
 The long-term goal is still a broader library scanner, but every supported title should have a real, tested install flow.
@@ -42,7 +43,7 @@ An experimental `Final Fantasy Resonance` profile is also available for Legion G
 When you install a supported game from the plugin, it will:
 
 1. Find the game install folder in your Steam library.
-2. Download the matching fix from its public release page.
+2. Download the matching fix from its upstream project.
 3. Copy the fix files into the game folder.
 4. Patch the fix configuration with a safe preset.
 5. Try to add the required Proton launch option automatically.
@@ -80,6 +81,9 @@ WINEDLLOVERRIDES="dsound=n,b" %command%
 Soul Hackers 2
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 
+Tales of Arise
+WINEDLLOVERRIDES="winmm=n,b" %command%
+
 Yakuza: Like a Dragon
 WINEDLLOVERRIDES="dinput8=n,b" %command%
 ```
@@ -100,6 +104,7 @@ Please keep these expectations in mind:
 - The two Octopath fixes keep the HUD centered to 16:9 by design.
 - Persona 3 Reload can still have screen fades and transitions that do not span the full screen.
 - Soul Hackers 2 uses BepInEx, so its first launch after install can take longer than the ASI-based fixes.
+- Tales of Arise sets a 16:10 gameplay aspect ratio. Select a 16:10 resolution in Steam or in the game, such as 1280x800 or 1920x1200. HUD and cutscene behavior still need on-device verification.
 - Yakuza: Like a Dragon support uses DragonTweak to remove cutscene/dialog pillarboxing and letterboxing, but this plugin does not mark HUD or movie playback as fixed.
 - This plugin only manages games that are explicitly in its curated catalog.
 - The first release is meant for single-player use cases like FF7, not competitive anti-cheat games.
@@ -318,6 +323,13 @@ For `Persona 3 Reload`:
 - `P3R/Binaries/Win64/P3RFix.asi`
 - `P3R/Binaries/Win64/P3RFix.ini`
 
+For `Tales of Arise`:
+
+- `Arise/Binaries/Win64/winmm.dll`
+- `Arise/Binaries/Win64/ToA_ARFix_TLin.asi`
+- `Arise/Binaries/Win64/ToA_ARFix.ini`
+- `Arise/Binaries/Win64/LICENSE-Ultimate-ASI-Loader.txt`
+
 For `Yakuza: Like a Dragon`:
 
 - `runtime/media/dinput8.dll`
@@ -329,7 +341,7 @@ For `Yakuza: Like a Dragon`:
 This first version is intentionally narrow:
 
 - one curated catalog file
-- ten supported titles
+- eleven supported titles
 - one experimental Final Fantasy Resonance test profile
 - scan, install, reinstall, and uninstall support
 - beginner-friendly workflow in Game Mode
@@ -351,3 +363,4 @@ The product only gets more useful if users can trust that "supported" really mea
 - P3RFix by Lyall: [https://codeberg.org/Lyall/P3RFix](https://codeberg.org/Lyall/P3RFix)
 - REFramework by praydog: [https://github.com/praydog/REFramework](https://github.com/praydog/REFramework)
 - SoulHackers2Fix by Lyall: [https://codeberg.org/Lyall/SoulHackers2Fix](https://codeberg.org/Lyall/SoulHackers2Fix)
+- [Tales of Arise Any Aspect Ratio by TLin-Y](https://github.com/TLin-Y/SteamAnyAspectRatioMods/tree/d7c2660180e429a37244fdd3d866e2daf8bc2bb1/Tales%20of%20Arise)
