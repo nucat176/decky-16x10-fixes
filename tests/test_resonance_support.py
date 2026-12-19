@@ -124,12 +124,19 @@ class ResonanceInstallTests(unittest.TestCase):
         self.assertIsNone(self.plugin._load_install_record(APPID))
 
     def test_reinstall_reapplies_hud_off_after_manual_edit(self) -> None:
-        self.plugin._install_auto_fix_sync(APPID)
+        loader_path = self.game_dir / "FFRS/Binaries/Win64/winmm.dll"
+        loader_path.parent.mkdir(parents=True)
+        loader_path.write_bytes(b"original loader")
+        first_install = self.plugin._install_auto_fix_sync(APPID)
         config_path = self.game_dir / CONFIG_PATH
         config_path.write_text(UPSTREAM_CONFIG, encoding="utf-8")
-        self.plugin._install_auto_fix_sync(APPID)
+        reinstall = self.plugin._install_auto_fix_sync(APPID)
         config = tomllib.loads(config_path.read_text(encoding="utf-8"))
         self.assertFalse(config["hud"]["enable"])
+        self.assertEqual(first_install["backup_dir"], reinstall["backup_dir"])
+        self.plugin._uninstall_fix_sync(APPID)
+        self.assertEqual(loader_path.read_bytes(), b"original loader")
+        self.assertFalse(config_path.exists())
 
 
 class TomlConfigTests(unittest.TestCase):

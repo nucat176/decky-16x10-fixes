@@ -952,6 +952,80 @@
       ]
     },
     {
+      "appid": 775500,
+      "slug": "scarlet-nexus",
+      "title": "SCARLET NEXUS",
+      "display_title": "Scarlet Nexus",
+      "source": {
+        "name": "Scarlet Nexus Any Aspect Ratio",
+        "repo": "TLin-Y/SteamAnyAspectRatioMods",
+        "version": "v1.0.0",
+        "source_url": "https://github.com/TLin-Y/SteamAnyAspectRatioMods/tree/c624d671b696e5a4269b1dbca8fd96a83fdace2f/SCARLET%20NEXUS",
+        "download_url": "https://raw.githubusercontent.com/TLin-Y/SteamAnyAspectRatioMods/c624d671b696e5a4269b1dbca8fd96a83fdace2f/SCARLET%20NEXUS/SCARLET-NEXUS-v1.0.0.zip",
+        "asset_name": "SCARLET-NEXUS-v1.0.0.zip",
+        "sha256": "306c5e167e07a4ea63bb58786c6be2886421aeb3e02e7cca658352b2d8367669"
+      },
+      "auto_profile_id": "steam-deck-16-10",
+      "install": {
+        "strategy": "extract_archive",
+        "destination_dir": "ScarletNexus/Binaries/Win64"
+      },
+      "managed_files": [
+        "ScarletNexus/Binaries/Win64/dxgi.dll",
+        "ScarletNexus/Binaries/Win64/ScarletNexus_ARFix.asi",
+        "ScarletNexus/Binaries/Win64/ScarletNexus_ARFix.ini",
+        "ScarletNexus/Binaries/Win64/LICENSE-Ultimate-ASI-Loader.txt"
+      ],
+      "config": {
+        "type": "ini",
+        "path": "ScarletNexus/Binaries/Win64/ScarletNexus_ARFix.ini"
+      },
+      "launch_options": {
+        "required": "WINEDLLOVERRIDES=\"dxgi=n,b\" %command%",
+        "token": "dxgi=n,b"
+      },
+      "supports": {
+        "gameplay_aspect_fix": true,
+        "hud_fix": false,
+        "movie_fix": false,
+        "custom_resolution": true
+      },
+      "install_notes": [
+        "The plugin installs TLin-Y's aspect-ratio fix beside the game executable.",
+        "Choose 1280x800 for Steam Deck or 1920x1200 for Legion Go 2.",
+        "The plugin will try to add the required dxgi Wine override to your Steam launch options."
+      ],
+      "known_issues": [
+        "The dimmed background behind pop-up messages still covers the center 16:9 area."
+      ],
+      "profiles": [
+        {
+          "id": "steam-deck-16-10",
+          "label": "Steam Deck 1280x800",
+          "description": "Sets the game to 1280x800 for the Steam Deck display.",
+          "resolution": "1280x800",
+          "config_updates": {
+            "Resolution": {
+              "Width": 1280,
+              "Height": 800
+            }
+          }
+        },
+        {
+          "id": "1920x1200",
+          "label": "1920x1200",
+          "description": "Sets the game to 1920x1200 for Legion Go 2 or another 1200p display.",
+          "resolution": "1920x1200",
+          "config_updates": {
+            "Resolution": {
+              "Width": 1920,
+              "Height": 1200
+            }
+          }
+        }
+      ]
+    },
+    {
       "appid": 740130,
       "slug": "tales-of-arise",
       "title": "Tales of ARISE",

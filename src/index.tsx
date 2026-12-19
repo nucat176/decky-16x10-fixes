@@ -31,6 +31,7 @@ type SupportedGame = {
   supports: Record<string, boolean>;
   install_notes: string[];
   known_issues: string[];
+  auto_profile_id: string | null;
   profiles: FixProfile[];
   launch_option: string;
   launch_option_token: string;
@@ -359,8 +360,11 @@ function GameSection(props: {
 }) {
   const { game, busy, debugMode, lastDebugReport, onInstall, onUninstall, onToggleDebug } = props;
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const autoProfile = game.profiles.find((profile) => profile.id === game.auto_profile_id);
+  const autoResolution = autoProfile?.resolution ?? "Auto";
+  const autoProfileButtonLabel = autoResolution === "Auto" ? "Use Current Display" : `Use ${autoResolution}`;
   const fixedResolutionProfiles = game.profiles.filter(
-    (profile) => /^\d+x\d+$/i.test(profile.resolution),
+    (profile) => profile.id !== autoProfile?.id && /^\d+x\d+$/i.test(profile.resolution),
   );
   const activeProfileIsFixed = fixedResolutionProfiles.some(
     (profile) => profile.id === game.active_profile_id,
@@ -368,12 +372,12 @@ function GameSection(props: {
 
   const consolidatedNotes = useMemo(() => {
     const baseNotes = [
-      "Install Fix uses your current display automatically.",
+      autoProfile?.description ?? "Install Fix uses your current display automatically.",
       ...game.install_notes,
     ];
     const knownIssues = game.known_issues.map((issue) => `Heads up: ${issue}`);
     return [...baseNotes, ...knownIssues];
-  }, [game.install_notes, game.known_issues]);
+  }, [autoProfile, game.install_notes, game.known_issues]);
 
   return (
     <PanelSection title={game.display_title}>
@@ -400,7 +404,7 @@ function GameSection(props: {
           disabled={busy}
         >
           {activeProfileIsFixed && !busy
-            ? "Use Current Display"
+            ? autoProfileButtonLabel
             : getInstallButtonLabel(game.status, busy)}
         </ButtonItem>
       </PanelSectionRow>
