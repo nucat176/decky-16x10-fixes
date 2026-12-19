@@ -226,6 +226,7 @@ class Plugin:
                     "supports": catalog_entry.get("supports", {}),
                     "install_notes": catalog_entry.get("install_notes", []),
                     "known_issues": catalog_entry.get("known_issues", []),
+                    "auto_profile_id": catalog_entry.get("auto_profile_id"),
                     "profiles": [
                         {
                             "id": profile["id"],
@@ -432,13 +433,14 @@ class Plugin:
         member_name: str,
         install_path: Path,
         backup_dir: Path,
-        destination_relative_path: str | None = None,
+        destination_relative_path: str,
+        previously_managed_files: set[str],
     ) -> str:
-        relative_path = self._normalise_archive_path(destination_relative_path or member_name)
+        relative_path = self._normalise_archive_path(destination_relative_path)
         destination = self._get_archive_destination(install_path, relative_path)
         destination.parent.mkdir(parents=True, exist_ok=True)
 
-        if destination.exists():
+        if destination.exists() and relative_path not in previously_managed_files:
             self._backup_file(destination, backup_dir, relative_path)
 
         try:
@@ -472,6 +474,7 @@ class Plugin:
         install_path: Path,
         backup_dir: Path,
         catalog_entry: dict[str, Any],
+        previously_managed_files: set[str],
     ) -> list[str]:
         install_config = catalog_entry.get("install", {})
         strategy = install_config.get("strategy", "extract_archive")
@@ -485,7 +488,9 @@ class Plugin:
                 if member_name not in archive_members:
                     raise RuntimeError(f"The release archive is missing {member_name}.")
                 installed_files.append(
-                    self._extract_archive_member(archive, member_name, install_path, backup_dir, relative_path)
+                    self._extract_archive_member(
+                        archive, member_name, install_path, backup_dir, relative_path, previously_managed_files
+                    )
                 )
             return installed_files
 
@@ -513,6 +518,7 @@ class Plugin:
                         install_path,
                         backup_dir,
                         destination_relative_path,
+                        previously_managed_files,
                     )
                 )
             return installed_files
@@ -704,12 +710,20 @@ class Plugin:
         cache_path = self.cache_dir / source["asset_name"]
         self._download_file(source["download_url"], cache_path, source.get("sha256"))
 
-        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        backup_dir = self.backups_dir / str(appid) / timestamp
+        previous_install = self._load_install_record(appid)
+        previously_managed_files: set[str] = set()
+        if previous_install and Path(previous_install["install_path"]).resolve() == install_path.resolve():
+            backup_dir = Path(previous_install["backup_dir"])
+            previously_managed_files.update(previous_install["managed_files"])
+        else:
+            timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+            backup_dir = self.backups_dir / str(appid) / timestamp
         backup_dir.mkdir(parents=True, exist_ok=True)
 
         with zipfile.ZipFile(cache_path, "r") as archive:
-            installed_files = self._extract_archive_files(archive, install_path, backup_dir, catalog_entry)
+            installed_files = self._extract_archive_files(
+                archive, install_path, backup_dir, catalog_entry, previously_managed_files
+            )
 
         config = catalog_entry.get("config")
         if config:
@@ -726,14 +740,14 @@ class Plugin:
                         f"The {Path(ini_relative_path).name} file was not found after extraction, "
                         "so the plugin could not finish setup."
                     )
-            elif normalized_ini_path not in installed_files:
+            elif normalized_ini_path not in installed_files and normalized_ini_path not in previously_managed_files:
                 self._backup_file(ini_path, backup_dir, ini_relative_path)
 
             self._apply_config_updates(ini_path, config.get("type", "ini"), profile["config_updates"])
             if config.get("create_if_missing") and normalized_ini_path not in installed_files:
                 installed_files.append(normalized_ini_path)
 
-        managed_files = list(dict.fromkeys(installed_files))
+        managed_files = list(dict.fromkeys([*installed_files, *sorted(previously_managed_files)]))
 
         install_record = {
             "appid": appid,

@@ -29,6 +29,7 @@ Right now it supports:
 - `Octopath Traveler`
 - `Octopath Traveler II`
 - `Persona 3 Reload`
+- `Scarlet Nexus`
 - `Soul Hackers 2`
 - `Tales of Arise`
 - `Yakuza: Like a Dragon`
@@ -78,6 +79,9 @@ WINEDLLOVERRIDES="dinput8=n,b" %command%
 Persona 3 Reload
 WINEDLLOVERRIDES="dsound=n,b" %command%
 
+Scarlet Nexus
+WINEDLLOVERRIDES="dxgi=n,b" %command%
+
 Soul Hackers 2
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 
@@ -103,6 +107,7 @@ Please keep these expectations in mind:
 - Onimusha support pins a specific REFramework nightly; HUD, menu, prompt, and cutscene correction remain explicitly unverified.
 - The two Octopath fixes keep the HUD centered to 16:9 by design.
 - Persona 3 Reload can still have screen fades and transitions that do not span the full screen.
+- Scarlet Nexus offers `1280x800` and `1920x1200` presets. The dimmed background behind pop-up messages still covers the center 16:9 area.
 - Soul Hackers 2 uses BepInEx, so its first launch after install can take longer than the ASI-based fixes.
 - Tales of Arise sets a 16:10 gameplay aspect ratio. Select a 16:10 resolution in Steam or in the game, such as 1280x800 or 1920x1200. HUD and cutscene behavior still need on-device verification.
 - Yakuza: Like a Dragon support uses DragonTweak to remove cutscene/dialog pillarboxing and letterboxing, but this plugin does not mark HUD or movie playback as fixed.
@@ -323,6 +328,13 @@ For `Persona 3 Reload`:
 - `P3R/Binaries/Win64/P3RFix.asi`
 - `P3R/Binaries/Win64/P3RFix.ini`
 
+For `Scarlet Nexus`:
+
+- `ScarletNexus/Binaries/Win64/dxgi.dll`
+- `ScarletNexus/Binaries/Win64/ScarletNexus_ARFix.asi`
+- `ScarletNexus/Binaries/Win64/ScarletNexus_ARFix.ini`
+- `ScarletNexus/Binaries/Win64/LICENSE-Ultimate-ASI-Loader.txt`
+
 For `Tales of Arise`:
 
 - `Arise/Binaries/Win64/winmm.dll`
@@ -341,7 +353,7 @@ For `Yakuza: Like a Dragon`:
 This first version is intentionally narrow:
 
 - one curated catalog file
-- eleven supported titles
+- twelve supported titles
 - one experimental Final Fantasy Resonance test profile
 - scan, install, reinstall, and uninstall support
 - beginner-friendly workflow in Game Mode
@@ -362,5 +374,6 @@ The product only gets more useful if users can trust that "supported" really mea
 - Octopath2Fix by Lyall: [https://github.com/Lyall/Octopath2Fix](https://github.com/Lyall/Octopath2Fix)
 - P3RFix by Lyall: [https://codeberg.org/Lyall/P3RFix](https://codeberg.org/Lyall/P3RFix)
 - REFramework by praydog: [https://github.com/praydog/REFramework](https://github.com/praydog/REFramework)
+- [Scarlet Nexus Any Aspect Ratio by TLin-Y](https://github.com/TLin-Y/SteamAnyAspectRatioMods/tree/c624d671b696e5a4269b1dbca8fd96a83fdace2f/SCARLET%20NEXUS)
 - SoulHackers2Fix by Lyall: [https://codeberg.org/Lyall/SoulHackers2Fix](https://codeberg.org/Lyall/SoulHackers2Fix)
 - [Tales of Arise Any Aspect Ratio by TLin-Y](https://github.com/TLin-Y/SteamAnyAspectRatioMods/tree/d7c2660180e429a37244fdd3d866e2daf8bc2bb1/Tales%20of%20Arise)
